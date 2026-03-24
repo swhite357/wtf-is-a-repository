@@ -1,0 +1,55 @@
+Gmail → Google Calendar Sync Agent — Setup Guide
+================================================
+
+PREREQUISITES
+-------------
+• Python 3.10+
+• An Anthropic API key  (https://console.anthropic.com/)
+• A Google Cloud project with the Gmail API and Calendar API enabled
+
+
+STEP 1 — Install dependencies
+------------------------------
+  pip install -r requirements.txt
+
+
+STEP 2 — Get a Google OAuth credentials file
+---------------------------------------------
+1. Go to https://console.cloud.google.com/
+2. Create (or select) a project.
+3. Enable these APIs:
+     APIs & Services → Library → "Gmail API"  → Enable
+     APIs & Services → Library → "Calendar API" → Enable
+4. Create OAuth 2.0 credentials:
+     APIs & Services → Credentials → Create Credentials → OAuth client ID
+     Application type: Desktop app
+     Download the JSON file and save it as  credentials.json
+     in the same directory as agent.py.
+5. Add your Google account as a test user (if the app is in "Testing" mode):
+     OAuth consent screen → Test users → Add users
+
+
+STEP 3 — Set your Anthropic API key
+-------------------------------------
+  export ANTHROPIC_API_KEY="sk-ant-..."
+
+
+STEP 4 — Run the agent
+-----------------------
+Basic usage — process all recent emails from a sender:
+  python agent.py boss@company.com
+
+With extra instructions:
+  python agent.py boss@company.com --instructions "Only create events for meetings, ignore newsletters"
+
+On first run a browser window will open asking you to authorize access to
+Gmail and Google Calendar. The token is saved to token.json so subsequent
+runs skip the browser step.
+
+
+FILE OVERVIEW
+-------------
+agent.py          Main agent — Gmail search, email reading, Calendar CRUD, Claude loop
+requirements.txt  Python dependencies
+credentials.json  Google OAuth credentials (YOU provide this — not in repo)
+token.json        Auto-generated after first OAuth login (not in repo)
